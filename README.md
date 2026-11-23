@@ -2,9 +2,11 @@
 
 **[Open the Revision Hub →](https://leetcode-revision.vercel.app/)** — a retro "study desk" over every solution below: searchable, organised by category, with hide-the-answer recall, spaced-repetition review sessions, per-problem notes and progress tracking (see `DESIGN-retro-study-desk.md`).
 
-Staff-engineer-grade Java solutions to curated LeetCode problem sets, edge-case-safe and written to paste directly into the LeetCode editor (no package declarations). The DP sections (01–16) use top-down memoized recursion as the standard technique; the Graph Algorithms sections (17–35) use whichever canonical algorithm the category names (BFS/DFS, Union-Find, Dijkstra, Bellman-Ford, Floyd-Warshall, Tarjan's, etc.); the Two Pointers sections (36+) use the two-pointer pattern the category names (converging ends, slow/fast, dual-array scan, split & merge) — each documented in that file's Javadoc, with honest exceptions called out where a problem doesn't actually fit its category's core technique.
+Staff-engineer-grade Java solutions to curated LeetCode problem sets, edge-case-safe and written to paste directly into the LeetCode editor (no package declarations). The DP sections (01–11) use top-down memoized recursion as the standard technique; the Graph Algorithms sections (12–20) use whichever canonical algorithm the category names (BFS/DFS, Union-Find, Dijkstra, Bellman-Ford, Floyd-Warshall, Tarjan's, etc.); the Two Pointers sections (21–28) use the two-pointer pattern the category names (converging ends, slow/fast, dual-array scan, split & merge) — each documented in that file's Javadoc, with honest exceptions called out where a problem doesn't actually fit its category's core technique.
 
-Each problem lives in its own folder as `NNNN-problem-slug/Solution.java`, where `NNNN` is the zero-padded LeetCode problem number.
+Each problem lives in its own folder as `NNNN-problem-slug/Solution.java`, where `NNNN` is the zero-padded LeetCode problem number. Small related categories share one folder with a lettered sub-folder per original category (e.g. `09-specialised-dp/A-digit-dp/`), the same layout `08-classic-dp` uses.
+
+# Dynamic Programming
 
 ## 01 — Linear DP
 
@@ -141,15 +143,7 @@ All solutions below use top-down memoized recursion (a recursive helper plus a m
 | [1659](https://leetcode.com/problems/maximize-grid-happiness/) | Maximize Grid Happiness | `solve(pos, introvertsLeft, extrovertsLeft, profile)` | O(mn·intro·extro·3ⁿ) / same |
 | [1723](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) | Find Minimum Time to Finish All Jobs | `best(jobMask, workersLeft)` | O(3ⁿ) / O(2ⁿ·k) |
 
-## 06 — Digit DP
-
-| # | Problem | Recursive state | Time / Space |
-|---|---------|------------------|---------------|
-| [600](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) | Non-negative Integers without Consecutive Ones | `solve(pos, prevBit, tight)` | O(bits) / O(bits) |
-| [902](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/) | Numbers At Most N Given Digit Set | `solve(pos, tight)` | O(len·digits) / O(len) |
-| [1012](https://leetcode.com/problems/numbers-with-repeated-digits/) | Numbers With Repeated Digits | `countUnique(pos, usedMask, started, tight)` | O(len·2¹⁰) / O(len·2¹⁰) |
-
-## 07 — DP on Trees
+## 06 — DP on Trees
 
 `Solution.java` intentionally omits `TreeNode`/`ListNode` (LeetCode's judge already supplies them) — see the note below the table for how they're supplied locally. Most tree-DP problems here need no explicit memo table: each node is visited exactly once in a single post-order pass, so there's no overlapping subproblem to cache (called out per-row); Unique BST II and Reorder Array genuinely do revisit the same subproblem from different parents and use real memoization.
 
@@ -166,7 +160,7 @@ All solutions below use top-down memoized recursion (a recursive helper plus a m
 
 *Local testing only:* since `TreeNode`/`ListNode` aren't part of `Solution.java`, they're supplied as sibling files during compilation, exactly as LeetCode's judge does — not part of this repo.
 
-## 08 — String DP
+## 07 — String DP
 
 | # | Problem | Recursive state | Time / Space |
 |---|---------|------------------|---------------|
@@ -191,15 +185,7 @@ All solutions below use top-down memoized recursion (a recursive helper plus a m
 | [1531](https://leetcode.com/problems/string-compression-ii/) | String Compression II | `best(i, k)` | O(n²·k) / O(n·k) |
 | [1639](https://leetcode.com/problems/number-of-ways-to-form-a-target-string-given-a-dictionary/) | Number of Ways to Form a Target String Given a Dictionary | `solve(targetIndex, column)` | O(target·wordLen) / O(target·wordLen) |
 
-## 09 — Probability DP
-
-| # | Problem | Recursive state | Time / Space |
-|---|---------|------------------|---------------|
-| [808](https://leetcode.com/problems/soup-servings/) | Soup Servings | `solve(a, b)` (capped n) | O(1) amortized / O(1) amortized |
-| [837](https://leetcode.com/problems/new-21-game/) | New 21 Game | `prob(i)` via `windowSumUpTo(i)` | O(k+maxPts) / O(k) |
-| [1227](https://leetcode.com/problems/airplane-seat-assignment-probability/) | Airplane Seat Assignment Probability | Closed-form symmetry argument *(not a DP recursion)* | O(1) / O(1) |
-
-## 10 — Classic DPs
+## 08 — Classic DPs
 
 ### A. Kadane's Algorithm
 
@@ -290,7 +276,33 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [1477](https://leetcode.com/problems/find-two-non-overlapping-sub-arrays-each-with-target-sum/) | Find Two Non-Overlapping Sub-arrays Each With Target Sum | Prefix-indexed single pass *(not a DP recursion)* | O(n) / O(n) |
 | [1546](https://leetcode.com/problems/maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/) | Maximum Number of Non-Overlapping Subarrays With Sum Equals Target | Greedy prefix-set reset *(not a DP recursion)* | O(n) / O(n) |
 
-## 11 — DP + Alpha (Tricks/DS)
+## 09 — Digit, Probability & Insertion DP
+
+### A. Digit DP
+
+| # | Problem | Recursive state | Time / Space |
+|---|---------|------------------|---------------|
+| [600](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) | Non-negative Integers without Consecutive Ones | `solve(pos, prevBit, tight)` | O(bits) / O(bits) |
+| [902](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/) | Numbers At Most N Given Digit Set | `solve(pos, tight)` | O(len·digits) / O(len) |
+| [1012](https://leetcode.com/problems/numbers-with-repeated-digits/) | Numbers With Repeated Digits | `countUnique(pos, usedMask, started, tight)` | O(len·2¹⁰) / O(len·2¹⁰) |
+
+### B. Probability DP
+
+| # | Problem | Recursive state | Time / Space |
+|---|---------|------------------|---------------|
+| [808](https://leetcode.com/problems/soup-servings/) | Soup Servings | `solve(a, b)` (capped n) | O(1) amortized / O(1) amortized |
+| [837](https://leetcode.com/problems/new-21-game/) | New 21 Game | `prob(i)` via `windowSumUpTo(i)` | O(k+maxPts) / O(k) |
+| [1227](https://leetcode.com/problems/airplane-seat-assignment-probability/) | Airplane Seat Assignment Probability | Closed-form symmetry argument *(not a DP recursion)* | O(1) / O(1) |
+
+### C. Insertion DP
+
+| # | Problem | Recursive state | Time / Space |
+|---|---------|------------------|---------------|
+| [629](https://leetcode.com/problems/k-inverse-pairs-array/) | K Inverse Pairs Array | `ways(n, k)` (telescoping window) | O(n·k) / O(n·k) |
+
+## 10 — Memoization & DP + Alpha
+
+### A. DP + Alpha (Tricks/DS)
 
 | # | Problem | Recursive state | Time / Space |
 |---|---------|------------------|---------------|
@@ -300,20 +312,7 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [1687](https://leetcode.com/problems/delivering-boxes-from-storage-to-ports/) | Delivering Boxes from Storage to Ports | `dp(k)` (monotonic deque over trip-start candidates) | O(n) / O(n) |
 | [42](https://leetcode.com/problems/trapping-rain-water/) | Trapping Rain Water | `leftMax(i)` / `rightMax(i)` | O(n) / O(n) |
 
-## 12 — Insertion DP
-
-| # | Problem | Recursive state | Time / Space |
-|---|---------|------------------|---------------|
-| [629](https://leetcode.com/problems/k-inverse-pairs-array/) | K Inverse Pairs Array | `ways(n, k)` (telescoping window) | O(n·k) / O(n·k) |
-
-## 13 — Graph DP
-
-| # | Problem | Recursive state | Time / Space |
-|---|---------|------------------|---------------|
-| [787](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Cheapest Flights Within K Stops | `minCost(node, stopsLeft)` | O(K·E) / O(V·K) |
-| [943](https://leetcode.com/problems/find-the-shortest-superstring/) | Find the Shortest Superstring | `extraCost(usedMask, lastWord)` | O(2ⁿ·n²) / O(2ⁿ·n) |
-
-## 14 — Memoization
+### B. Memoization
 
 | # | Problem | Recursive state | Time / Space |
 |---|---------|------------------|---------------|
@@ -324,13 +323,9 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [1340](https://leetcode.com/problems/jump-game-v/) | Jump Game V | `reach(i)` (processed shortest-to-tallest) | O(n·d) / O(n) |
 | [1553](https://leetcode.com/problems/minimum-number-of-days-to-eat-n-oranges/) | Minimum Number of Days to Eat N Oranges | `days(n)` (hashmap-memoized) | O(log²n) / O(log²n) |
 
-## 15 — Binary Lifting
+## 11 — Math & Binary Lifting
 
-| # | Problem | Recursive state | Time / Space |
-|---|---------|------------------|---------------|
-| [1483](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) | Kth Ancestor of a Tree Node | `up(node, j)` (2^j-th ancestor table) | O(n log n) prep, O(log n)/query / O(n log n) |
-
-## 16 — Math
+### A. Math
 
 | # | Problem | Recursive state | Time / Space |
 |---|---------|------------------|---------------|
@@ -342,11 +337,17 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [1363](https://leetcode.com/problems/largest-multiple-of-three/) | Largest Multiple of Three | Greedy remainder-fixing removal *(not a DP recursion)* | O(n log n) / O(n) |
 | [1611](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/) | Minimum One Bit Operations to Make Integers Zero | `minimumOneBitOperations(n)` *(strictly decreasing chain, no memo needed)* | O(log n) / O(log n) |
 
+### B. Binary Lifting
+
+| # | Problem | Recursive state | Time / Space |
+|---|---------|------------------|---------------|
+| [1483](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) | Kth Ancestor of a Tree Node | `up(node, j)` (2^j-th ancestor table) | O(n log n) prep, O(log n)/query / O(n log n) |
+
 # Graph Algorithms
 
-## Part I — Basics of Graph
+## 12 — DFS/BFS & BFS Variants
 
-### 17. Simple DFS/BFS
+### A. Simple DFS/BFS
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -356,7 +357,16 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [1971](https://leetcode.com/problems/find-if-path-exists-in-graph/) | Find if Path Exists in Graph | BFS | O(V+E) / O(V+E) |
 | [2101](https://leetcode.com/problems/detonate-the-maximum-bombs/) | Detonate the Maximum Bombs | Directed graph + DFS per start | O(n²) / O(n²) |
 
-### 18. Count Degrees
+### B. BFS Variants (0-1 BFS, multi-source BFS)
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [310](https://leetcode.com/problems/minimum-height-trees/) | Minimum Height Trees | Multi-source BFS leaf-peeling | O(n) / O(n) |
+| [924](https://leetcode.com/problems/minimize-malware-spread/) | Minimize Malware Spread | Union-Find + sole-infector analysis | O(n²α(n)) / O(n) |
+| [928](https://leetcode.com/problems/minimize-malware-spread-ii/) | Minimize Malware Spread II | Union-Find over clean subgraph + touch analysis | O(n²α(n)) / O(n) |
+| [1298](https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/) | Maximum Candies You Can Get From Boxes | Worklist BFS (boxes/keys) | O(n) / O(n) |
+
+## 13 — Count Degrees
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -372,7 +382,7 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [2508](https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/) | Add Edges to Make Degrees of All Nodes Even | Odd-degree case analysis (0/2/4 nodes) | O(n²) / O(n²) |
 | [2924](https://leetcode.com/problems/find-champion-ii/) | Find Champion II | Unique indegree-0 node | O(n+edges) / O(n) |
 
-### 19. Topological Sorting
+## 14 — Topological Sorting
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -388,7 +398,7 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [2115](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) | Find All Possible Recipes from Given Supplies | Kahn's algorithm | O(recipes·avgIngredients) / same |
 | [2392](https://leetcode.com/problems/build-a-matrix-with-conditions/) | Build a Matrix With Conditions | Two independent Kahn's-algorithm sorts | O(k+conditions) / O(k²) |
 
-### 20. Union-Find
+## 15 — Union-Find
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -407,25 +417,9 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [2492](https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/) | Minimum Score of a Path Between Two Cities | Union-Find | O((n+roads)α(n)) / O(n) |
 | [2685](https://leetcode.com/problems/count-the-number-of-complete-components/) | Count the Number of Complete Components | Union-Find + node/edge counts | O(n+edgesα(n)) / O(n) |
 
-### 21. Bipartite
+## 16 — Shortest Paths
 
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [785](https://leetcode.com/problems/is-graph-bipartite/) | Is Graph Bipartite? | BFS 2-coloring | O(V+E) / O(V) |
-| [886](https://leetcode.com/problems/possible-bipartition/) | Possible Bipartition | BFS 2-coloring | O(n+dislikes) / O(n+dislikes) |
-
-## Part II — Medium Level Topics of Graph
-
-### 22. BFS Variants (0-1 BFS, multi-source BFS)
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [310](https://leetcode.com/problems/minimum-height-trees/) | Minimum Height Trees | Multi-source BFS leaf-peeling | O(n) / O(n) |
-| [924](https://leetcode.com/problems/minimize-malware-spread/) | Minimize Malware Spread | Union-Find + sole-infector analysis | O(n²α(n)) / O(n) |
-| [928](https://leetcode.com/problems/minimize-malware-spread-ii/) | Minimize Malware Spread II | Union-Find over clean subgraph + touch analysis | O(n²α(n)) / O(n) |
-| [1298](https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/) | Maximum Candies You Can Get From Boxes | Worklist BFS (boxes/keys) | O(n) / O(n) |
-
-### 23. Dijkstra's Algorithm
+### A. Dijkstra's Algorithm
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -444,15 +438,15 @@ Best Team With No Conflicts (1626) and Wiggle Subsequence (376) also belong here
 | [2577](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) | Minimum Time to Visit a Cell in a Grid | Dijkstra + parity-aware wait adjustment | O(rc log(rc)) / O(rc) |
 | [2699](https://leetcode.com/problems/modify-graph-edge-weights/) | Modify Graph Edge Weights | Dual Dijkstra with on-the-fly edge assignment | O(E log V) / O(V+E) |
 
-### 24. Bellman-Ford Algorithm
+### B. Bellman-Ford Algorithm
 
-Cheapest Flights Within K Stops (787) is also listed under this section but is already solved in 13-graph-dp — not duplicated.
+Cheapest Flights Within K Stops (787) is also listed under this section but is already solved in 20-graph-dp/A-graph-dp — not duplicated.
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [1129](https://leetcode.com/problems/shortest-path-with-alternating-colors/) | Shortest Path with Alternating Colors | Multi-round BFS over (node, lastColor) | O(V+E) / O(V+E) |
 
-### 25. Floyd-Warshall Algorithm
+### C. Floyd-Warshall Algorithm
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -463,7 +457,9 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [2977](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) | Minimum Cost to Convert String II | Floyd-Warshall over substring nodes + position DP | O(m³+n·lengths) / O(m²+n) |
 | [3015](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-i/) | Count the Number of Houses at a Certain Distance I | BFS per node (cycle + chord graph) | O(n²) / O(n) |
 
-### 26. Cycle Detection
+## 17 — Cycle Detection & Bipartite
+
+### A. Cycle Detection
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -474,49 +470,36 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [2608](https://leetcode.com/problems/shortest-cycle-in-a-graph/) | Shortest Cycle in a Graph | BFS per node + cross-edge closure | O(V·(V+E)) / O(V+E) |
 | [2876](https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/) | Count Visited Nodes in a Directed Graph | Functional-graph walk with memoized resolution | O(n) / O(n) |
 
-### 27. Minimum Spanning Tree — Kruskal's Algorithm
+### B. Bipartite
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [785](https://leetcode.com/problems/is-graph-bipartite/) | Is Graph Bipartite? | BFS 2-coloring | O(V+E) / O(V) |
+| [886](https://leetcode.com/problems/possible-bipartition/) | Possible Bipartition | BFS 2-coloring | O(n+dislikes) / O(n+dislikes) |
+
+## 18 — MST, Euler Tour, De Bruijn & Tarjan
+
+### A. Minimum Spanning Tree — Kruskal's Algorithm
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [1489](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) | Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree | Kruskal's run 3 ways per edge (baseline, excluded, forced) | O(E² · α(V)) / O(V+E) |
 | [1584](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Min Cost to Connect All Points | Kruskal's over all pairwise Manhattan-distance edges | O(n² log n) / O(n²) |
 
-## Part III — Rare/Advanced Topics of Graph
-
-### 28. Euler Tour
+### B. Euler Tour
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [332](https://leetcode.com/problems/reconstruct-itinerary/) | Reconstruct Itinerary | Hierholzer's algorithm, per-node min-heap for lexical order | O(E log E) / O(E) |
 | [2097](https://leetcode.com/problems/valid-arrangement-of-pairs/) | Valid Arrangement of Pairs | Hierholzer's algorithm, start node = out-degree − in-degree = 1 | O(E) / O(E) |
 
-### 29. De Bruijn Sequence
+### C. De Bruijn Sequence
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [753](https://leetcode.com/problems/cracking-the-safe/) | Cracking the Safe | Implicit De Bruijn graph + Hierholzer's algorithm (post-order DFS) | O(k^n) / O(k^n) |
 
-### 30. Game on Graph
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [913](https://leetcode.com/problems/cat-and-mouse/) | Cat and Mouse | Zermelo's algorithm — retrograde BFS from terminal states | O(n³) / O(n²) |
-| [1728](https://leetcode.com/problems/cat-and-mouse-ii/) | Cat and Mouse II | Minimax with memoization, turn-count-capped state space | O(rows²·cols²·turnCap·jump) / O(rows²·cols²·turnCap) |
-
-### 31. Graph Cloning
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [133](https://leetcode.com/problems/clone-graph/) | Clone Graph | DFS with an original→clone HashMap to handle cycles | O(V+E) / O(V) |
-
-### 32. Construction
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [2242](https://leetcode.com/problems/maximum-score-of-a-node-sequence/) | Maximum Score of a Node Sequence | Per-node top-3 neighbor precomputation + per-edge wing combination | O(V+E) / O(V) |
-| [765](https://leetcode.com/problems/couples-holding-hands/) | Couples Holding Hands | Union-Find over couples; swaps = Σ(component size − 1) | O(n·α(n)) / O(n) |
-
-### 33. Tarjan's Algorithm
+### D. Tarjan's Algorithm
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -524,7 +507,46 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 
 *Note: [Shortest Path Visiting All Nodes (847)](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) also appears under "Hamilton Cycle/TSP" in this list but is already solved in `05-bitmask-dp` — not duplicated.*
 
-### 34. DP Applications
+## 19 — Construction, Cloning, Game & Ad-Hoc
+
+### A. Construction
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [2242](https://leetcode.com/problems/maximum-score-of-a-node-sequence/) | Maximum Score of a Node Sequence | Per-node top-3 neighbor precomputation + per-edge wing combination | O(V+E) / O(V) |
+| [765](https://leetcode.com/problems/couples-holding-hands/) | Couples Holding Hands | Union-Find over couples; swaps = Σ(component size − 1) | O(n·α(n)) / O(n) |
+
+### B. Graph Cloning
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [133](https://leetcode.com/problems/clone-graph/) | Clone Graph | DFS with an original→clone HashMap to handle cycles | O(V+E) / O(V) |
+
+### C. Game on Graph
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [913](https://leetcode.com/problems/cat-and-mouse/) | Cat and Mouse | Zermelo's algorithm — retrograde BFS from terminal states | O(n³) / O(n²) |
+| [1728](https://leetcode.com/problems/cat-and-mouse-ii/) | Cat and Mouse II | Minimax with memoization, turn-count-capped state space | O(rows²·cols²·turnCap·jump) / O(rows²·cols²·turnCap) |
+
+### D. Ad-Hoc
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [1719](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) | Number of Ways to Reconstruct a Tree | Ancestor/descendant-set analysis, minimal-superset parent selection | O(n²) / O(n²) |
+| [2493](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) | Divide Nodes Into the Maximum Number of Groups | Bipartite check + double-BFS diameter per component | O(V+E) / O(V+E) |
+| [3017](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-ii/) | Count the Number of Houses at a Certain Distance II | O(n) difference array over path + one shortcut edge *(listed as "3016" in the source list, but its real LeetCode number is 3017)* | O(n) / O(n) |
+
+## 20 — Graph DP
+
+### A. Graph DP
+
+| # | Problem | Recursive state | Time / Space |
+|---|---------|------------------|---------------|
+| [787](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Cheapest Flights Within K Stops | `minCost(node, stopsLeft)` | O(K·E) / O(V·K) |
+| [943](https://leetcode.com/problems/find-the-shortest-superstring/) | Find the Shortest Superstring | `extraCost(usedMask, lastWord)` | O(2ⁿ·n²) / O(2ⁿ·n) |
+
+### B. DP Applications
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -535,19 +557,9 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [329](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | Longest Increasing Path in a Matrix | Memoized DFS, dp[cell] = longest increasing path from cell | O(rows·cols) / O(rows·cols) |
 | [2328](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/) | Number of Increasing Paths in a Grid | Memoized DFS counting twin of 329, mod 1e9+7 | O(rows·cols) / O(rows·cols) |
 
-### 35. Ad-Hoc
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [1719](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) | Number of Ways to Reconstruct a Tree | Ancestor/descendant-set analysis, minimal-superset parent selection | O(n²) / O(n²) |
-| [2493](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) | Divide Nodes Into the Maximum Number of Groups | Bipartite check + double-BFS diameter per component | O(V+E) / O(V+E) |
-| [3017](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-ii/) | Count the Number of Houses at a Certain Distance II | O(n) difference array over path + one shortcut edge *(listed as "3016" in the source list, but its real LeetCode number is 3017)* | O(n) / O(n) |
-
 # Two Pointers
 
-## Part I — Running From Both Ends of an Array
-
-### 36. 2 Sum Problem
+## 21 — 2 Sum Problem
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -561,22 +573,29 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [1877](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/) | Minimize Maximum Pair Sum in Array | Sort + pair extremes (converging two pointers) | O(n log n) / O(1) |
 | [923](https://leetcode.com/problems/3sum-with-multiplicity/) | 3Sum With Multiplicity | Sort + fix one index + converging two pointers with run-length counting | O(n²) / O(1) |
 
-### 37. Trapping Water
+## 22 — Trapping Water & Both-Ends
+
+### A. Trapping Water
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [42](https://leetcode.com/problems/trapping-rain-water/) | Trapping Rain Water | Converging two pointers tracking left/right running max | O(n) / O(1) |
 | [11](https://leetcode.com/problems/container-with-most-water/) | Container With Most Water | Converging two pointers, always advance the shorter wall | O(n) / O(1) |
 
-### 38. Next Permutation
+### B. Others (Running From Both Ends)
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
-| [31](https://leetcode.com/problems/next-permutation/) | Next Permutation | Pivot scan + tail swap + two-pointer reverse | O(n) / O(1) |
-| [556](https://leetcode.com/problems/next-greater-element-iii/) | Next Greater Element III | Next-permutation algorithm on digits | O(d) / O(d) |
-| [1850](https://leetcode.com/problems/minimum-adjacent-swaps-to-reach-the-kth-smallest-number/) | Minimum Adjacent Swaps to Reach the Kth Smallest Number | Next-permutation ×k + greedy adjacent-swap counting *(listed as "1830" in the source list, but its real LeetCode number is 1850)* | O(k·n + n²) / O(n) |
+| [948](https://leetcode.com/problems/bag-of-tokens/) | Bag of Tokens | Sort + greedy converging two pointers (play up / borrow down) | O(n log n) / O(1) |
+| [942](https://leetcode.com/problems/di-string-match/) | DI String Match | Two pointers converging over the value range [0, n] | O(n) / O(n) |
+| [1750](https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/) | Minimum Length of String After Deleting Similar Ends | Converging two pointers, strip whole matching runs | O(n) / O(1) |
+| [1813](https://leetcode.com/problems/sentence-similarity-iii/) | Sentence Similarity III | Two converging scans: common prefix + common suffix | O(n) / O(n) |
+| [658](https://leetcode.com/problems/find-k-closest-elements/) | Find K Closest Elements | Converging two pointers shrinking the full array to size k | O(n) / O(k) |
+| [821](https://leetcode.com/problems/shortest-distance-to-a-character/) | Shortest Distance to a Character | Two sweeps from opposite ends *(sequential, not a single converging scan)* | O(n) / O(n) |
 
-### 39. Reversing / Swapping
+## 23 — Reverse, Swap, Next Permutation & Rotate
+
+### A. Reversing / Swapping
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -597,20 +616,24 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [151](https://leetcode.com/problems/reverse-words-in-a-string/) | Reverse Words in a String | In-place clean pass + full reverse + per-word reverse | O(n) / O(n) |
 | [557](https://leetcode.com/problems/reverse-words-in-a-string-iii/) | Reverse Words in a String III | Two-pointer reverse of each space-delimited word | O(n) / O(n) |
 
-### 40. Others (Running From Both Ends)
+### B. Next Permutation
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
-| [948](https://leetcode.com/problems/bag-of-tokens/) | Bag of Tokens | Sort + greedy converging two pointers (play up / borrow down) | O(n log n) / O(1) |
-| [942](https://leetcode.com/problems/di-string-match/) | DI String Match | Two pointers converging over the value range [0, n] | O(n) / O(n) |
-| [1750](https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/) | Minimum Length of String After Deleting Similar Ends | Converging two pointers, strip whole matching runs | O(n) / O(1) |
-| [1813](https://leetcode.com/problems/sentence-similarity-iii/) | Sentence Similarity III | Two converging scans: common prefix + common suffix | O(n) / O(n) |
-| [658](https://leetcode.com/problems/find-k-closest-elements/) | Find K Closest Elements | Converging two pointers shrinking the full array to size k | O(n) / O(k) |
-| [821](https://leetcode.com/problems/shortest-distance-to-a-character/) | Shortest Distance to a Character | Two sweeps from opposite ends *(sequential, not a single converging scan)* | O(n) / O(n) |
+| [31](https://leetcode.com/problems/next-permutation/) | Next Permutation | Pivot scan + tail swap + two-pointer reverse | O(n) / O(1) |
+| [556](https://leetcode.com/problems/next-greater-element-iii/) | Next Greater Element III | Next-permutation algorithm on digits | O(d) / O(d) |
+| [1850](https://leetcode.com/problems/minimum-adjacent-swaps-to-reach-the-kth-smallest-number/) | Minimum Adjacent Swaps to Reach the Kth Smallest Number | Next-permutation ×k + greedy adjacent-swap counting *(listed as "1830" in the source list, but its real LeetCode number is 1850)* | O(k·n + n²) / O(n) |
 
-## Part II — Slow & Fast Pointers
+### C. Rotation
 
-### 41. Linked List Operations
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [1861](https://leetcode.com/problems/rotating-the-box/) | Rotating the Box | Per-row settle scan (write-position two-pointer) + index-mapped rotation | O(rows·cols) / O(rows·cols) |
+| [189](https://leetcode.com/problems/rotate-array/) | Rotate Array | Three-reversal trick (whole array, then each half) | O(n) / O(1) |
+
+## 24 — Slow/Fast, Linked List & Cycle Detection
+
+### A. Linked List Operations
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -621,48 +644,14 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [143](https://leetcode.com/problems/reorder-list/) | Reorder List | Slow/fast midpoint + in-place reverse + alternating merge | O(n) / O(1) |
 | [234](https://leetcode.com/problems/palindrome-linked-list/) | Palindrome Linked List | Slow/fast midpoint + in-place reverse + lockstep compare | O(n) / O(1) |
 
-### 42. Cyclic Detection
+### B. Cyclic Detection
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [287](https://leetcode.com/problems/find-the-duplicate-number/) | Find the Duplicate Number | Floyd's algorithm over the implicit index→value functional graph | O(n) / O(1) |
 | [457](https://leetcode.com/problems/circular-array-loop/) | Circular Array Loop | Slow/fast pointers per direction-consistent start, self-loop guard | O(n) / O(1) |
 
-### 43. Sliding Window / Caterpillar Method
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [795](https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/) | Number of Subarrays with Bounded Maximum | Caterpillar window-length counting, inclusion-exclusion on bound | O(n) / O(1) |
-| [719](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) | Find K-th Smallest Pair Distance | Binary search on distance + caterpillar pair-count check | O(n log n + n log(maxDist)) / O(1) |
-| [1040](https://leetcode.com/problems/moving-stones-until-consecutive-ii/) | Moving Stones Until Consecutive II | Sort + caterpillar window of width n for min moves; closed-form max | O(n log n) / O(1) |
-| [1782](https://leetcode.com/problems/count-pairs-of-nodes/) | Count Pairs of Nodes | Caterpillar pair-sum counting on degrees + multi-edge range correction | O((n+E) log(n+E) + Q log E) / O(n+E) |
-| [696](https://leetcode.com/problems/count-binary-substrings/) | Count Binary Substrings | Caterpillar run-length scan | O(n) / O(1) |
-| [532](https://leetcode.com/problems/k-diff-pairs-in-an-array/) | K-diff Pairs in an Array | Sort + caterpillar two-pointer crawl with duplicate skipping | O(n log n) / O(1) |
-
-### 44. Rotation
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [1861](https://leetcode.com/problems/rotating-the-box/) | Rotating the Box | Per-row settle scan (write-position two-pointer) + index-mapped rotation | O(rows·cols) / O(rows·cols) |
-| [189](https://leetcode.com/problems/rotate-array/) | Rotate Array | Three-reversal trick (whole array, then each half) | O(n) / O(1) |
-
-### 45. String
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [443](https://leetcode.com/problems/string-compression/) | String Compression | Slow/fast pointers, run-length write in place | O(n) / O(1) |
-| [1163](https://leetcode.com/problems/last-substring-in-lexicographical-order/) | Last Substring in Lexicographical Order | Two competing suffix pointers with a match-offset counter | O(n) / O(1) |
-
-### 46. Remove Duplicate
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [26](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | Remove Duplicates from Sorted Array | Slow/fast pointers, write on value change | O(n) / O(1) |
-| [80](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) | Remove Duplicates from Sorted Array II | Slow/fast pointers, write unless it would exceed 2 copies | O(n) / O(1) |
-| [82](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) | Remove Duplicates from Sorted List II | Trailing pointer + lookahead run-skip, dummy head | O(n) / O(1) |
-| [1089](https://leetcode.com/problems/duplicate-zeros/) | Duplicate Zeros | Forward boundary scan + backward two-pointer fill | O(n) / O(1) |
-
-### 47. Others (Slow & Fast Pointers)
+### C. Others (Slow & Fast Pointers)
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -673,25 +662,20 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [845](https://leetcode.com/problems/longest-mountain-in-array/) | Longest Mountain in Array | Peak detection + two pointers expanding outward from each peak | O(n) / O(1) |
 | [1574](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/) | Shortest Subarray to be Removed to Make Array Sorted | Prefix/suffix boundary scan + converging two-pointer seam search | O(n) / O(1) |
 
-## Part III — Running From Beginning of 2 Arrays / Merging 2 Arrays
+## 25 — Sliding Window, Substring & String
 
-### 48. Sorted Arrays
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [88](https://leetcode.com/problems/merge-sorted-array/) | Merge Sorted Array | Two pointers merging backward from each array's tail | O(m+n) / O(1) |
-| [475](https://leetcode.com/problems/heaters/) | Heaters | Sort both + monotonic two-pointer nearest-heater sweep | O(n log n + m log m) / O(1) |
-| [1385](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/) | Find the Distance Value Between Two Arrays | Sort arr2 + binary search per arr1 element *(arr1 unsorted, not a pure two-pointer sweep)* | O(n log n + m log n) / O(1) |
-
-### 49. Intersections / LCA-like
+### A. Sliding Window / Caterpillar Method
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
-| [160](https://leetcode.com/problems/intersection-of-two-linked-lists/) | Intersection of Two Linked Lists | Two pointers switching lists at each end to equalize path length | O(m+n) / O(1) |
-| [349](https://leetcode.com/problems/intersection-of-two-arrays/) | Intersection of Two Arrays | Sort both + two-pointer merge scan into a set | O(n log n + m log m) / O(min(n,m)) |
-| [350](https://leetcode.com/problems/intersection-of-two-arrays-ii/) | Intersection of Two Arrays II | Sort both + two-pointer merge scan preserving multiplicity | O(n log n + m log m) / O(min(n,m)) |
+| [795](https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/) | Number of Subarrays with Bounded Maximum | Caterpillar window-length counting, inclusion-exclusion on bound | O(n) / O(1) |
+| [719](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) | Find K-th Smallest Pair Distance | Binary search on distance + caterpillar pair-count check | O(n log n + n log(maxDist)) / O(1) |
+| [1040](https://leetcode.com/problems/moving-stones-until-consecutive-ii/) | Moving Stones Until Consecutive II | Sort + caterpillar window of width n for min moves; closed-form max | O(n log n) / O(1) |
+| [1782](https://leetcode.com/problems/count-pairs-of-nodes/) | Count Pairs of Nodes | Caterpillar pair-sum counting on degrees + multi-edge range correction | O((n+E) log(n+E) + Q log E) / O(n+E) |
+| [696](https://leetcode.com/problems/count-binary-substrings/) | Count Binary Substrings | Caterpillar run-length scan | O(n) / O(1) |
+| [532](https://leetcode.com/problems/k-diff-pairs-in-an-array/) | K-diff Pairs in an Array | Sort + caterpillar two-pointer crawl with duplicate skipping | O(n log n) / O(1) |
 
-### 50. SubString
+### B. SubString
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -703,13 +687,65 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [1023](https://leetcode.com/problems/camelcase-matching/) | Camelcase Matching | Two-pointer scan per query, lowercase insertions allowed | O(Σ query length) / O(1) |
 | [809](https://leetcode.com/problems/expressive-words/) | Expressive Words | Two-pointer run-length comparison per word | O(Σ word length) / O(1) |
 
-### 51. Median Finder
+### C. String
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [443](https://leetcode.com/problems/string-compression/) | String Compression | Slow/fast pointers, run-length write in place | O(n) / O(1) |
+| [1163](https://leetcode.com/problems/last-substring-in-lexicographical-order/) | Last Substring in Lexicographical Order | Two competing suffix pointers with a match-offset counter | O(n) / O(1) |
+
+## 26 — Remove Duplicates & Partition/Sort
+
+### A. Remove Duplicate
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [26](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | Remove Duplicates from Sorted Array | Slow/fast pointers, write on value change | O(n) / O(1) |
+| [80](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) | Remove Duplicates from Sorted Array II | Slow/fast pointers, write unless it would exceed 2 copies | O(n) / O(1) |
+| [82](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) | Remove Duplicates from Sorted List II | Trailing pointer + lookahead run-skip, dummy head | O(n) / O(1) |
+| [1089](https://leetcode.com/problems/duplicate-zeros/) | Duplicate Zeros | Forward boundary scan + backward two-pointer fill | O(n) / O(1) |
+
+### B. Partition / Sorting
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [86](https://leetcode.com/problems/partition-list/) | Partition List | Split into two chains by value, then splice-merge | O(n) / O(1) |
+| [148](https://leetcode.com/problems/sort-list/) | Sort List | Divide & conquer merge sort (slow/fast split + two-pointer merge) | O(n log n) / O(log n) |
+
+## 27 — Sorted Arrays, Intersections, Median & Merge
+
+### A. Sorted Arrays
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [88](https://leetcode.com/problems/merge-sorted-array/) | Merge Sorted Array | Two pointers merging backward from each array's tail | O(m+n) / O(1) |
+| [475](https://leetcode.com/problems/heaters/) | Heaters | Sort both + monotonic two-pointer nearest-heater sweep | O(n log n + m log m) / O(1) |
+| [1385](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/) | Find the Distance Value Between Two Arrays | Sort arr2 + binary search per arr1 element *(arr1 unsorted, not a pure two-pointer sweep)* | O(n log n + m log n) / O(1) |
+
+### B. Intersections / LCA-like
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [160](https://leetcode.com/problems/intersection-of-two-linked-lists/) | Intersection of Two Linked Lists | Two pointers switching lists at each end to equalize path length | O(m+n) / O(1) |
+| [349](https://leetcode.com/problems/intersection-of-two-arrays/) | Intersection of Two Arrays | Sort both + two-pointer merge scan into a set | O(n log n + m log m) / O(min(n,m)) |
+| [350](https://leetcode.com/problems/intersection-of-two-arrays-ii/) | Intersection of Two Arrays II | Sort both + two-pointer merge scan preserving multiplicity | O(n log n + m log m) / O(min(n,m)) |
+
+### C. Median Finder
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [295](https://leetcode.com/problems/find-median-from-data-stream/) | Find Median from Data Stream | Two heaps (max-heap lower half / min-heap upper half) | O(log n) add, O(1) median / O(n) |
 
-### 52. Meet-in-the-Middle / Binary Search
+### D. Others (Merging 2 Arrays)
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [581](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) | Shortest Unsorted Continuous Subarray | Two opposite-direction sweeps (running max / running min) | O(n) / O(1) |
+| [826](https://leetcode.com/problems/most-profit-assigning-work/) | Most Profit Assigning Work | Sort both + two-pointer sweep with a running best-profit tracker | O(n log n + m log m) / O(n) |
+| [1754](https://leetcode.com/problems/largest-merge-of-two-strings/) | Largest Merge of Two Strings | Two pointers merging by remaining-suffix comparison | O((n+m)²) worst case / O(n+m) |
+| [777](https://leetcode.com/problems/swap-adjacent-in-lr-string/) | Swap Adjacent in LR String | Two pointers over non-X characters, direction-constrained match | O(n) / O(1) |
+
+## 28 — Meet-in-the-Middle / Binary Search
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -719,27 +755,11 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [16](https://leetcode.com/problems/3sum-closest/) | 3Sum Closest | Sort + fix one index + converging two pointers | O(n²) / O(n) |
 | [611](https://leetcode.com/problems/valid-triangle-number/) | Valid Triangle Number | Sort + fix largest side + converging two-pointer counting | O(n²) / O(n) |
 
-### 53. Others (Merging 2 Arrays)
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [581](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) | Shortest Unsorted Continuous Subarray | Two opposite-direction sweeps (running max / running min) | O(n) / O(1) |
-| [826](https://leetcode.com/problems/most-profit-assigning-work/) | Most Profit Assigning Work | Sort both + two-pointer sweep with a running best-profit tracker | O(n log n + m log m) / O(n) |
-| [1754](https://leetcode.com/problems/largest-merge-of-two-strings/) | Largest Merge of Two Strings | Two pointers merging by remaining-suffix comparison | O((n+m)²) worst case / O(n+m) |
-| [777](https://leetcode.com/problems/swap-adjacent-in-lr-string/) | Swap Adjacent in LR String | Two pointers over non-X characters, direction-constrained match | O(n) / O(1) |
-
-## Part IV — Split & Merge of an Array / Divide & Conquer
-
-### 54. Partition / Sorting
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [86](https://leetcode.com/problems/partition-list/) | Partition List | Split into two chains by value, then splice-merge | O(n) / O(1) |
-| [148](https://leetcode.com/problems/sort-list/) | Sort List | Divide & conquer merge sort (slow/fast split + two-pointer merge) | O(n log n) / O(log n) |
-
 # Trees
 
-### 55. Ancestor
+## 29 — Ancestor, Relations & Distance
+
+### A. Ancestor
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -748,9 +768,25 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [1026](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/) | Maximum Difference Between Node and Ancestor | Pre-order DFS carrying the min and max values seen so far on the root-to-current path. At each node, the best possible absolute ancestor-descendant difference involving that node is against the running min or max, so update a global best before recursing with the widened range. | O(n) / O(h) recursion stack |
 | [1123](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/) | Lowest Common Ancestor of Deepest Leaves | Post-order DFS returning {node, depth} -- the deepest node's depth from each subtree is compared: if the left and right subtrees report equal depth, the current node is the LCA of the deepest leaves on both sides (and its own depth is that depth); otherwise, propagate up whichever side is deeper. | O(n) / O(h) recursion stack |
 
-*Note: [Kth Ancestor of a Tree Node (1483)](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) belongs conceptually in this group but is already solved in `15-binary-lifting` — not duplicated.*
+*Note: [Kth Ancestor of a Tree Node (1483)](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) belongs conceptually in this group but is already solved in `11-math-binary-lifting/B-binary-lifting` — not duplicated.*
 
-### 56. Root to Leaf Path
+### B. Tree Relations
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [993](https://leetcode.com/problems/cousins-in-binary-tree/) | Cousins in Binary Tree | Level-order BFS tracking each node's parent alongside it. Two nodes are cousins iff they're found at the same depth (same BFS level) but with different parents -- checked by scanning each level for both targets before moving to the next. | O(n) / O(n) queue |
+
+### C. Distance Between Nodes
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [783](https://leetcode.com/problems/minimum-distance-between-bst-nodes/) | Minimum Distance Between BST Nodes | An in-order traversal of a BST visits values in sorted order, so the minimum difference between any two node values must occur between some pair of consecutive in-order values. Track the previously visited value and update a running minimum as the traversal proceeds. | O(n) / O(h) recursion stack |
+| [834](https://leetcode.com/problems/sum-of-distances-in-tree/) | Sum of Distances in Tree | Two-pass "rerooting" technique. A post-order DFS rooted at node 0 computes each subtree's size and ans[0] (the true answer for node 0, built from each child's answer plus its subtree size). A second pre-order DFS then "rolls" the answer from parent to child in O(1): moving the root from parent to child pulls it count[child] closer to every node inside child's subtree, and (n - count[child]) farther from every node outside it. | O(n) / O(n) |
+| [863](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) | All Nodes Distance K in Binary Tree | A binary tree only exposes downward links, but "distance k" needs to travel upward too, so first DFS to record each node's parent. Then BFS from target treating left, right, and parent all as equal neighbors (a plain graph BFS), stopping once k levels have expanded -- whatever remains in the frontier is exactly the answer. | O(n) / O(n) |
+
+## 30 — Root to Leaf Paths & Leaves
+
+### A. Root to Leaf Path
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -761,15 +797,7 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [1080](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/) | Insufficient Nodes in Root to Leaf Paths | Post-order DFS carrying the sum accumulated from the root. A leaf is insufficient (pruned) if sum + leaf.val < limit. An internal node is pruned exactly when both of its children end up pruned -- meaning every path through it was insufficient -- otherwise it keeps whichever children survived. | O(n) / O(h) recursion stack |
 | [1457](https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/) | Pseudo-Palindromic Paths in a Binary Tree | A root-to-leaf path can be rearranged into a palindrome iff at most one digit (1-9) has odd frequency. Track digit parity as a bitmask, flipping bit (val-1) at each node; at a leaf, the path is pseudo-palindromic iff the mask has at most one bit set (mask & (mask - 1) == 0, which also holds for mask == 0). | O(n) / O(h) recursion stack |
 
-### 57. Serialize and Deserialize
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [297](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) | Serialize and Deserialize Binary Tree | Pre-order traversal with an explicit "#" marker for null children, comma-separated. Deserialization replays the same pre-order recursion, consuming one token per call from a queue built from the split string. | O(n) serialize and deserialize / O(n) |
-| [331](https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/) | Verify Preorder Serialization of a Binary Tree | Slot counting -- the root needs 1 available slot. Every token (node or "#") consumes one slot; a non-null node then opens two new slots for its children. The sequence is valid iff the slot count never goes negative mid-scan and lands at exactly 0 once every token is consumed. | O(n) / O(n) for the split array |
-| [449](https://leetcode.com/problems/serialize-and-deserialize-bst/) | Serialize and Deserialize BST | A BST's shape is fully determined by its value ordering, so pre-order values alone (no null markers needed) are enough to reconstruct it. Deserialization replays pre-order construction with a (lower, upper) bound per call: the next token becomes the subtree root only while it fits the bound, exactly recovering the original split between left and right children. | O(n) serialize and deserialize / O(n) |
-
-### 58. Leaves
+### B. Leaves
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -778,7 +806,32 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [1302](https://leetcode.com/problems/deepest-leaves-sum/) | Deepest Leaves Sum | BFS level by level; after each level's queue is fully drained, sum that level's values into a running "last level sum". Once the queue empties, the last computed sum is the deepest level's sum. | O(n) / O(n) queue |
 | [1325](https://leetcode.com/problems/delete-leaves-with-a-given-value/) | Delete Leaves With a Given Value | Post-order recursion -- prune both children first, then check whether the current node has become a leaf matching target (either it started as one, or both its children were just pruned away). Pruning cascades upward this way in a single pass. | O(n) / O(h) recursion stack |
 
-### 59. Level Order Traversal
+## 31 — Construction & Serialization
+
+### A. Tree Construction
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [108](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | Convert Sorted Array to Binary Search Tree | Recursively pick the middle element of each [lo, hi] range as the subtree root (guaranteeing height balance since both halves are as close to equal size as possible), then recurse on the left and right halves. | O(n) / O(log n) recursion stack (excluding output) |
+| [109](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) | Convert Sorted List to Binary Search Tree | Dump the linked list into an array in one pass (random access is what makes the balanced-middle-split trick from the sorted array version fast), then recurse exactly as in LeetCode 108. | O(n) / O(n) |
+| [889](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/) | Construct Binary Tree from Preorder and Postorder Traversal | preorder[0] is always the root, and preorder[1] (if present) is always the root of the left subtree. Looking up that value's index in postorder gives the left subtree's size, since postorder finishes the entire left subtree before touching the right one. Split both arrays at that boundary and recurse. | O(n) / O(n) |
+| [894](https://leetcode.com/problems/all-possible-full-binary-trees/) | All Possible Full Binary Trees | A full binary tree with n nodes only exists for odd n (one root plus a left/right split of the remaining n-1 nodes, which must itself split evenly into two odd-sized full binary trees). Memoized recursion on n builds every combination: for each odd split (i, n-1-i), pair every possible left subtree with every possible right subtree under a fresh root. | O(Catalan(n)) / O(Catalan(n)) |
+| [1008](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) | Construct Binary Search Tree from Preorder Traversal | Replay pre-order construction with an upper bound per call -- the next value becomes the current subtree's root only while it's still below the bound inherited from an ancestor, which is exactly what BST ordering guarantees about a pre-order sequence. | O(n) / O(h) recursion stack |
+| [1028](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/) | Recover a Tree From Preorder Traversal | Scan the string once, counting leading dashes to get each node's depth. A stack mirrors the current root-to-node path: pop it down to size == depth (dropping ancestors we've fully backtracked past), attach the new node as the left child of the stack's top if that slot is free, else as the right child, then push it. | O(n) / O(n) |
+| [1361](https://leetcode.com/problems/validate-binary-tree-nodes/) | Validate Binary Tree Nodes | A valid tree has exactly one node with indegree 0 (the root) and every other node with indegree exactly 1 -- any node with indegree > 1 has two parents, which immediately disqualifies the structure. Indegree alone doesn't rule out disjoint cycles elsewhere, so a DFS/BFS from the single root must additionally reach all n nodes exactly once. | O(n) / O(n) |
+| [1932](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) | Merge BSTs to Create Single BST | Count how many times each value appears as a genuine leaf (both children null) across all input trees, and index every tree by its root value. Exactly one tree's root must never appear as a leaf anywhere -- that one becomes the final tree's root. Merge top-down: whenever a leaf's value matches another tree's root, splice that tree in and keep merging into it. The merge only succeeds if every other tree gets consumed this way and the resulting structure is a valid BST (checked via a single in-order bounds pass). | O(n) / O(n) |
+
+*Note: [Number of Ways to Reconstruct a Tree (1719)](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) and [Unique Binary Search Trees II (95)](https://leetcode.com/problems/unique-binary-search-trees-ii/) belong conceptually in this group but are already solved in `19-graph-construction-cloning-game-ad-hoc/D-ad-hoc` and `06-dp-on-trees` respectively — not duplicated.*
+
+### B. Serialize and Deserialize
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [297](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) | Serialize and Deserialize Binary Tree | Pre-order traversal with an explicit "#" marker for null children, comma-separated. Deserialization replays the same pre-order recursion, consuming one token per call from a queue built from the split string. | O(n) serialize and deserialize / O(n) |
+| [331](https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/) | Verify Preorder Serialization of a Binary Tree | Slot counting -- the root needs 1 available slot. Every token (node or "#") consumes one slot; a non-null node then opens two new slots for its children. The sequence is valid iff the slot count never goes negative mid-scan and lands at exactly 0 once every token is consumed. | O(n) / O(n) for the split array |
+| [449](https://leetcode.com/problems/serialize-and-deserialize-bst/) | Serialize and Deserialize BST | A BST's shape is fully determined by its value ordering, so pre-order values alone (no null markers needed) are enough to reconstruct it. Deserialization replays pre-order construction with a (lower, upper) bound per call: the next token becomes the subtree root only while it fits the bound, exactly recovering the original split between left and right children. | O(n) serialize and deserialize / O(n) |
+
+## 32 — Level Order Traversal
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -798,37 +851,31 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [1377](https://leetcode.com/problems/frog-position-after-t-seconds/) | Frog Position After T Seconds | The edge list describes an undirected tree rooted at vertex 1. DFS from the root tracking remaining time; each second the frog is forced to jump to one of its unvisited children (uniformly), or freezes in place forever once it has none left. The frog only "counts" as being at target at the terminal moment -- time exhausted or stuck at a leaf -- so passing through target early with children still unvisited correctly contributes 0 (the frog is forced to move on). | O(n) / O(n) |
 | [1609](https://leetcode.com/problems/even-odd-tree/) | Even Odd Tree | Level-order BFS; even-indexed levels must be strictly increasing odd values, odd-indexed levels must be strictly decreasing even values. Validate each level against these two constraints while draining its queue snapshot, comparing each node to the previous one seen at that level. | O(n) / O(n) queue |
 
-### 60. Node Deletion
+## 33 — Node Deletion, Trimming & Flipping
+
+### A. Node Deletion
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [450](https://leetcode.com/problems/delete-node-in-a-bst/) | Delete Node in a BST | Navigate down using BST ordering to find the target. A leaf or single-child node is spliced out directly. A two-child node is replaced by its in-order successor (the minimum of its right subtree), whose original position is then deleted from that same right subtree -- keeping the BST property intact throughout. | O(h) / O(h) recursion stack |
 | [1110](https://leetcode.com/problems/delete-nodes-and-return-forest/) | Delete Nodes And Return Forest | Post-order DFS carrying whether the current node's parent was just deleted (i.e. whether this node is currently a root). A node that is a root and not itself deleted starts a new tree in the result. Deleted nodes detach from their parent (returning null) but still recurse into their children first, so surviving subtrees become new roots. | O(n) / O(n) |
 
-### 61. Tree Construction
+### B. Trimming or Pruning
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
-| [108](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | Convert Sorted Array to Binary Search Tree | Recursively pick the middle element of each [lo, hi] range as the subtree root (guaranteeing height balance since both halves are as close to equal size as possible), then recurse on the left and right halves. | O(n) / O(log n) recursion stack (excluding output) |
-| [109](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) | Convert Sorted List to Binary Search Tree | Dump the linked list into an array in one pass (random access is what makes the balanced-middle-split trick from the sorted array version fast), then recurse exactly as in LeetCode 108. | O(n) / O(n) |
-| [889](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/) | Construct Binary Tree from Preorder and Postorder Traversal | preorder[0] is always the root, and preorder[1] (if present) is always the root of the left subtree. Looking up that value's index in postorder gives the left subtree's size, since postorder finishes the entire left subtree before touching the right one. Split both arrays at that boundary and recurse. | O(n) / O(n) |
-| [894](https://leetcode.com/problems/all-possible-full-binary-trees/) | All Possible Full Binary Trees | A full binary tree with n nodes only exists for odd n (one root plus a left/right split of the remaining n-1 nodes, which must itself split evenly into two odd-sized full binary trees). Memoized recursion on n builds every combination: for each odd split (i, n-1-i), pair every possible left subtree with every possible right subtree under a fresh root. | O(Catalan(n)) / O(Catalan(n)) |
-| [1008](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) | Construct Binary Search Tree from Preorder Traversal | Replay pre-order construction with an upper bound per call -- the next value becomes the current subtree's root only while it's still below the bound inherited from an ancestor, which is exactly what BST ordering guarantees about a pre-order sequence. | O(n) / O(h) recursion stack |
-| [1028](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/) | Recover a Tree From Preorder Traversal | Scan the string once, counting leading dashes to get each node's depth. A stack mirrors the current root-to-node path: pop it down to size == depth (dropping ancestors we've fully backtracked past), attach the new node as the left child of the stack's top if that slot is free, else as the right child, then push it. | O(n) / O(n) |
-| [1361](https://leetcode.com/problems/validate-binary-tree-nodes/) | Validate Binary Tree Nodes | A valid tree has exactly one node with indegree 0 (the root) and every other node with indegree exactly 1 -- any node with indegree > 1 has two parents, which immediately disqualifies the structure. Indegree alone doesn't rule out disjoint cycles elsewhere, so a DFS/BFS from the single root must additionally reach all n nodes exactly once. | O(n) / O(n) |
-| [1932](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) | Merge BSTs to Create Single BST | Count how many times each value appears as a genuine leaf (both children null) across all input trees, and index every tree by its root value. Exactly one tree's root must never appear as a leaf anywhere -- that one becomes the final tree's root. Merge top-down: whenever a leaf's value matches another tree's root, splice that tree in and keep merging into it. The merge only succeeds if every other tree gets consumed this way and the resulting structure is a valid BST (checked via a single in-order bounds pass). | O(n) / O(n) |
+| [669](https://leetcode.com/problems/trim-a-binary-search-tree/) | Trim a Binary Search Tree | Use BST ordering to skip whole subtrees -- if the current node's value is below low, everything in its left subtree is also too small, so trim by recursing into (and returning) the trimmed right subtree directly; symmetric for values above high. Otherwise keep the node and trim both children. | O(n) / O(h) recursion stack |
 
-*Note: [Number of Ways to Reconstruct a Tree (1719)](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) and [Unique Binary Search Trees II (95)](https://leetcode.com/problems/unique-binary-search-trees-ii/) belong conceptually in this group but are already solved in `35-graph-ad-hoc` and `07-dp-on-trees` respectively — not duplicated.*
-
-### 62. Distance Between Nodes
+### C. Flipping
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
-| [783](https://leetcode.com/problems/minimum-distance-between-bst-nodes/) | Minimum Distance Between BST Nodes | An in-order traversal of a BST visits values in sorted order, so the minimum difference between any two node values must occur between some pair of consecutive in-order values. Track the previously visited value and update a running minimum as the traversal proceeds. | O(n) / O(h) recursion stack |
-| [834](https://leetcode.com/problems/sum-of-distances-in-tree/) | Sum of Distances in Tree | Two-pass "rerooting" technique. A post-order DFS rooted at node 0 computes each subtree's size and ans[0] (the true answer for node 0, built from each child's answer plus its subtree size). A second pre-order DFS then "rolls" the answer from parent to child in O(1): moving the root from parent to child pulls it count[child] closer to every node inside child's subtree, and (n - count[child]) farther from every node outside it. | O(n) / O(n) |
-| [863](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) | All Nodes Distance K in Binary Tree | A binary tree only exposes downward links, but "distance k" needs to travel upward too, so first DFS to record each node's parent. Then BFS from target treating left, right, and parent all as equal neighbors (a plain graph BFS), stopping once k levels have expanded -- whatever remains in the frontier is exactly the answer. | O(n) / O(n) |
+| [951](https://leetcode.com/problems/flip-equivalent-binary-trees/) | Flip Equivalent Binary Trees | Recursive structural comparison that allows a node's two children to be matched either in original order or swapped -- two trees are flip-equivalent iff their roots match and (left1~left2 && right1~right2) OR (left1~right2 && right1~left2) holds recursively. | O(min(n1, n2)) / O(min(n1, n2)) recursion stack |
+| [971](https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/) | Flip Binary Tree To Match Preorder Traversal | Walk the tree in pre-order alongside an index into voyage. A mismatch at the current node fails immediately. If the left child's value doesn't match the next expected voyage entry (but the right child's does), flip that node's children and record it, then continue matching in the new order; if neither child matches, the voyage is unreachable. | O(n) / O(n) |
 
-### 63. Inorder Traversal
+## 34 — BST: Inorder, Kth, Search, Recovery & Range Sum
+
+### A. Inorder Traversal
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -838,33 +885,43 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 | [1038](https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/) | Binary Search Tree to Greater Sum Tree | Identical to LeetCode 538 -- reverse in-order (right, node, left) visits values largest-first, so a running sum accumulated along that order gives each node the sum of every value greater than it. | O(n) / O(h) recursion stack |
 | [1305](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/) | All Elements in Two Binary Search Trees | In-order traversal collects each BST's values in sorted order, so merging the two resulting lists is the classic two-pointer merge step of merge sort. | O(m + n) / O(m + n) |
 
-### 64. Range Sum
+### B. Kth Smallest/Largest
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [230](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Kth Smallest Element in a BST | In-order traversal visits BST values in sorted order, so counting nodes as they're visited and stopping at the k-th one directly gives the answer -- no need to materialize the full sorted list. | O(h + k) / O(h) recursion stack |
+| [703](https://leetcode.com/problems/kth-largest-element-in-a-stream/) | Kth Largest Element in a Stream | Maintain a min-heap capped at size k -- its smallest element is always the k-th largest seen so far. Each add pushes the new value then evicts the heap's minimum if the heap grows past k. | O(log k) per add / O(k) |
+
+### C. Searching
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [700](https://leetcode.com/problems/search-in-a-binary-search-tree/) | Search in a Binary Search Tree | Iterative BST navigation -- move left or right based on how val compares to the current node, stopping as soon as a match or a null is reached. | O(h) / O(1) |
+
+### D. Recovery
+
+| # | Problem | Technique | Time / Space |
+|---|---------|-----------|---------------|
+| [99](https://leetcode.com/problems/recover-binary-search-tree/) | Recover Binary Search Tree | In-order traversal of a valid BST is strictly increasing, so exactly two values were swapped iff the sequence has one or two places where it dips (prev > current). Adjacent swapped nodes produce one dip (first = prev, second = current there); non-adjacent swapped nodes produce two dips (first = prev at the first dip, second = current at the second dip). Swap their values back at the end. | O(n) / O(h) recursion stack |
+
+### E. Range Sum
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [938](https://leetcode.com/problems/range-sum-of-bst/) | Range Sum of BST | Prune using BST ordering -- if the current value is below low, only the right subtree can contain values in range; if above high, only the left subtree can; otherwise include this node and recurse into both sides. | O(n) worst case, better on balanced/pruned trees / O(h) |
 
-### 65. Flipping
+## 35 — Depth, Counting, Equality & Completeness
+
+### A. Depth Problems
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
-| [951](https://leetcode.com/problems/flip-equivalent-binary-trees/) | Flip Equivalent Binary Trees | Recursive structural comparison that allows a node's two children to be matched either in original order or swapped -- two trees are flip-equivalent iff their roots match and (left1~left2 && right1~right2) OR (left1~right2 && right1~left2) holds recursively. | O(min(n1, n2)) / O(min(n1, n2)) recursion stack |
-| [971](https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/) | Flip Binary Tree To Match Preorder Traversal | Walk the tree in pre-order alongside an index into voyage. A mismatch at the current node fails immediately. If the left child's value doesn't match the next expected voyage entry (but the right child's does), flip that node's children and record it, then continue matching in the new order; if neither child matches, the voyage is unreachable. | O(n) / O(n) |
+| [104](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | Maximum Depth of Binary Tree | Recursive post-order -- a subtree's depth is 1 plus the larger of its two children's depths, bottoming out at 0 for null. | O(n) / O(h) recursion stack |
+| [111](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | Minimum Depth of Binary Tree | Recursive post-order, but a node with only one child must follow that child rather than treating the missing side as depth 0 -- otherwise a long chain with one-sided nodes near the root would wrongly report depth 1. Only a true leaf (both children null) legitimately bottoms out the recursion. | O(n) / O(h) recursion stack |
+| [530](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) | Minimum Absolute Difference in BST | Same idea as LeetCode 783 (an earlier duplicate of this problem) -- an in-order traversal of a BST visits values in sorted order, so the minimum absolute difference must occur between some pair of consecutive in-order values. | O(n) / O(h) recursion stack |
+| [559](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/) | Maximum Depth of N-ary Tree | Same shape as the binary-tree version -- a subtree's depth is 1 plus the largest depth among all of its children (not just two). | O(n) / O(h) recursion stack |
 
-### 66. Completeness and Univalued
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [958](https://leetcode.com/problems/check-completeness-of-a-binary-tree/) | Check Completeness of a Binary Tree | BFS that enqueues null placeholders for missing children too. A tree is complete iff, once the first null is dequeued, every remaining entry in the queue is also null -- any real node appearing after a gap means the tree isn't packed left-to-right. | O(n) / O(n) queue |
-| [965](https://leetcode.com/problems/univalued-binary-tree/) | Univalued Binary Tree | DFS comparing every node's value against the root's value; short-circuits as soon as a mismatch is found. | O(n) / O(h) recursion stack |
-
-### 67. Tree Relations
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [993](https://leetcode.com/problems/cousins-in-binary-tree/) | Cousins in Binary Tree | Level-order BFS tracking each node's parent alongside it. Two nodes are cousins iff they're found at the same depth (same BFS level) but with different parents -- checked by scanning each level for both targets before moving to the next. | O(n) / O(n) queue |
-
-### 68. Counting Nodes
+### B. Counting Nodes
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
@@ -874,43 +931,16 @@ Cheapest Flights Within K Stops (787) is also listed under this section but is a
 
 *Note: [Unique Binary Search Trees (96)](https://leetcode.com/problems/unique-binary-search-trees/) belongs conceptually in this group but is already solved in `01-linear-dp` — not duplicated.*
 
-### 69. Recovery
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [99](https://leetcode.com/problems/recover-binary-search-tree/) | Recover Binary Search Tree | In-order traversal of a valid BST is strictly increasing, so exactly two values were swapped iff the sequence has one or two places where it dips (prev > current). Adjacent swapped nodes produce one dip (first = prev, second = current there); non-adjacent swapped nodes produce two dips (first = prev at the first dip, second = current at the second dip). Swap their values back at the end. | O(n) / O(h) recursion stack |
-
-### 70. Kth Smallest/Largest
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [230](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Kth Smallest Element in a BST | In-order traversal visits BST values in sorted order, so counting nodes as they're visited and stopping at the k-th one directly gives the answer -- no need to materialize the full sorted list. | O(h + k) / O(h) recursion stack |
-| [703](https://leetcode.com/problems/kth-largest-element-in-a-stream/) | Kth Largest Element in a Stream | Maintain a min-heap capped at size k -- its smallest element is always the k-th largest seen so far. Each add pushes the new value then evicts the heap's minimum if the heap grows past k. | O(log k) per add / O(k) |
-
-### 71. Trimming or Pruning
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [669](https://leetcode.com/problems/trim-a-binary-search-tree/) | Trim a Binary Search Tree | Use BST ordering to skip whole subtrees -- if the current node's value is below low, everything in its left subtree is also too small, so trim by recursing into (and returning) the trimmed right subtree directly; symmetric for values above high. Otherwise keep the node and trim both children. | O(n) / O(h) recursion stack |
-
-### 72. Searching
-
-| # | Problem | Technique | Time / Space |
-|---|---------|-----------|---------------|
-| [700](https://leetcode.com/problems/search-in-a-binary-search-tree/) | Search in a Binary Search Tree | Iterative BST navigation -- move left or right based on how val compares to the current node, stopping as soon as a match or a null is reached. | O(h) / O(1) |
-
-### 73. Equality Checks
+### C. Equality Checks
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
 | [100](https://leetcode.com/problems/same-tree/) | Same Tree | Recursive structural comparison -- both null is a match, exactly one null or differing values is a mismatch, otherwise recurse into both left and right pairs. | O(min(n1, n2)) / O(min(n1, n2)) recursion stack |
 | [101](https://leetcode.com/problems/symmetric-tree/) | Symmetric Tree | A tree is symmetric iff its left and right subtrees are mirror images of each other -- recursively check that each pair's outer children (left.left vs right.right) and inner children (left.right vs right.left) mirror-match. | O(n) / O(h) recursion stack |
 
-### 74. Depth Problems
+### D. Completeness and Univalued
 
 | # | Problem | Technique | Time / Space |
 |---|---------|-----------|---------------|
-| [104](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | Maximum Depth of Binary Tree | Recursive post-order -- a subtree's depth is 1 plus the larger of its two children's depths, bottoming out at 0 for null. | O(n) / O(h) recursion stack |
-| [111](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | Minimum Depth of Binary Tree | Recursive post-order, but a node with only one child must follow that child rather than treating the missing side as depth 0 -- otherwise a long chain with one-sided nodes near the root would wrongly report depth 1. Only a true leaf (both children null) legitimately bottoms out the recursion. | O(n) / O(h) recursion stack |
-| [530](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) | Minimum Absolute Difference in BST | Same idea as LeetCode 783 (an earlier duplicate of this problem) -- an in-order traversal of a BST visits values in sorted order, so the minimum absolute difference must occur between some pair of consecutive in-order values. | O(n) / O(h) recursion stack |
-| [559](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/) | Maximum Depth of N-ary Tree | Same shape as the binary-tree version -- a subtree's depth is 1 plus the largest depth among all of its children (not just two). | O(n) / O(h) recursion stack |
+| [958](https://leetcode.com/problems/check-completeness-of-a-binary-tree/) | Check Completeness of a Binary Tree | BFS that enqueues null placeholders for missing children too. A tree is complete iff, once the first null is dequeued, every remaining entry in the queue is also null -- any real node appearing after a gap means the tree isn't packed left-to-right. | O(n) / O(n) queue |
+| [965](https://leetcode.com/problems/univalued-binary-tree/) | Univalued Binary Tree | DFS comparing every node's value against the root's value; short-circuits as soon as a mismatch is found. | O(n) / O(h) recursion stack |
